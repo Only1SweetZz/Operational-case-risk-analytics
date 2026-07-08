@@ -4,7 +4,7 @@ Utility Functions for IRS Case Risk Analytics
 Helper functions for data preprocessing, model evaluation, and risk scoring.
 Used by predictive modeling and analysis notebooks.
 
-Author: Only1SweetZz
+Author: Heather Jane Prescott
 Date: 2026-07-08
 """
 
