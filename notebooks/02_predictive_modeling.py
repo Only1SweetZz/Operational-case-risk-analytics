@@ -7,7 +7,7 @@ This script demonstrates:
 - Model evaluation (precision, recall, F1, ROC-AUC)
 - Risk scoring for operational forecasting
 
-Author: Only1SweetZz
+Author: Heather Jane Prescott
 Date: 2026-07-08
 """
 
