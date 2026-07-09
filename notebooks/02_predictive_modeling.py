@@ -1,5 +1,5 @@
 """
-IRS Case Risk Predictive Modeling
+Operational Case Risk Predictive Modeling
 
 This script demonstrates:
 - Logistic Regression model for case delay prediction
