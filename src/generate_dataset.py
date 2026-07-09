@@ -1,5 +1,5 @@
 """
-IRS Case Risk & Backlog Dataset Generator
+Operational Case Risk & Backlog Dataset Generator
 
 Generates a realistic, federal-grade analytics dataset for portfolio use.
 This script creates 1,000 simulated casework records with risk-based outcomes.
