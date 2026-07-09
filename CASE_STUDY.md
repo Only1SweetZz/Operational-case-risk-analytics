@@ -1,38 +1,29 @@
 # Case Study: Simulated Federal Case Risk Analytics System
 
-**A Complete End-to-End Data Science Project for GS-9/11 Government Analytics Roles**
+## Predictive Modeling & Operational Prioritization Using Synthetic Case Data
+
+---
+
+## ⚠️ Data Disclaimer
+
+This project uses entirely synthetic data created for educational and portfolio demonstration purposes. It does not contain or represent real IRS, taxpayer, employee, legal, or government data. The simulated case management environment was designed to demonstrate data analytics, predictive modeling, risk scoring, and dashboard development techniques applicable to operational workflows.
+
+Model outputs are intended for decision-support demonstrations only and are not designed to replace human review, policy judgment, or official government processes.
 
 ---
 
 ## 📋 Executive Summary
 
-This case study documents the development of a federal-grade case risk analytics system that simulates real IRS casework operations. The project demonstrates:
+This case study documents the development of a simulated case risk analytics system designed to demonstrate how data analytics and machine learning techniques can support operational prioritization in a high-volume case management environment.
 
-- **Data Engineering:** Generated 1,000 realistic case records with risk-based outcomes
-- **Machine Learning:** Built a Logistic Regression model with 82% ROC-AUC for delay prediction
-- **Risk Modeling:** Created operational risk scoring system (Low/Medium/High)
-- **Scalability:** Reusable Python analytics utilities for model evaluation and deployment
+The project demonstrates:
 
-**Key Result:** A reproducible analytics pipeline that enables operational decision-making and SLA management for federal agencies.
+- **Data Engineering:** Generated 1,000 synthetic case records with operational risk factors
+- **Machine Learning:** Built and evaluated a logistic regression model for case delay prediction
+- **Risk Modeling:** Developed a risk scoring framework to categorize cases by predicted delay probability
+- **Analytics Communication:** Designed reporting outputs to translate model results into operational insights
 
----
-
-## 🎯 Problem Statement
-
-### The Challenge
-Government agencies (like the IRS) manage thousands of cases simultaneously. Key operational questions:
-- Which cases are at highest risk of delay?
-- What factors drive case resolution time?
-- How can limited resources be allocated to maximize on-time completion?
-
-### Why This Matters for GS-9/11 Roles
-Intelligence Analysts and Operations Specialists at federal agencies must:
-✅ Understand complex operational systems  
-✅ Build explainable, interpretable models (federal requirement)  
-✅ Communicate findings to non-technical leadership  
-✅ Support data-driven decision-making  
-
-This project demonstrates all four competencies.
+**Key Result:** A reproducible analytics pipeline demonstrating the process of transforming structured operational data into predictive insights and decision-support tools.
 
 ---
 
