@@ -262,12 +262,16 @@ This project demonstrates:
 
 ✅ End-to-End Analytics Workflow
 Designed a complete analytics pipeline including synthetic data generation, exploratory analysis, predictive modeling, risk scoring, and reporting.
+
 ✅ Applied Machine Learning
 Implemented an interpretable logistic regression model to predict case delay risk using operational factors.
+
 ✅ Explainable Analytics
 Analyzed feature relationships and model outputs to support transparent decision-making.
+
 ✅ Operational Problem Solving
 Translated analytical results into a risk prioritization framework for simulated case management workflows.
+
 ✅ Data Documentation & Reproducibility
 Created documented Python workflows, reusable utilities, and reproducible analysis steps.  
 
