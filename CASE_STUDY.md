@@ -18,7 +18,7 @@ This case study documents the development of a simulated case risk analytics sys
 
 The project demonstrates:
 
-- **Data Engineering:** Generated 1,000 synthetic case records with operational risk factors
+- **Data Engineering:** Designed and generated a synthetic case dataset containing operational risk factors
 - **Machine Learning:** Built and evaluated a logistic regression model for case delay prediction
 - **Risk Modeling:** Developed a risk scoring framework to categorize cases by predicted delay probability
 - **Analytics Communication:** Designed reporting outputs to translate model results into operational insights
@@ -36,13 +36,13 @@ The project demonstrates:
 | Field | Type | Range | Rationale |
 |-------|------|-------|-----------|
 | case_id | Text | CASE_00001 → CASE_01000 | Unique identifier |
-| case_type | Categorical | refund, audit, inquiry, identity_verification | IRS case categories |
+| case_type | Categorical | refund, audit, inquiry, identity_verification | Simulated government service case categories |
 | case_age_days | Integer | 0-180 | How long case has been open |
 | workload_complexity | Integer | 1-5 | Case difficulty rating |
-| agent_assigned | Text | A1-A20 | Case handler ID |
-| prior_contact_count | Integer | 0-10 | Unresolved issue indicator |
+| agent_assigned | Text | A1-A20 | Case agent identifier |
+| prior_contact_count | Integer | 0-10 | Number of previous interactions |
 | documentation_complete | Binary | 0/1 | Paperwork status |
-| **case_delay** | Binary | 0/1 | **[OUTCOME]** Delayed or on-time |
+| **case_delay** | Binary | 0/1 | **[outcome variable]** Delayed or on-time |
 
 ### Why NOT Random?
 
