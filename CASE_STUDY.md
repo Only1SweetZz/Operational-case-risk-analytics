@@ -244,7 +244,7 @@ Power BI            # Dashboard & reporting
 
 ## 📚 Skills Demonstrated
 
-### For GS-9/11 Intelligence Analyst Role
+### For Intelligence Analyst Role
 
 | Competency | Evidence |
 |------------|----------|
@@ -254,18 +254,22 @@ Power BI            # Dashboard & reporting
 | **Communication** | Model coefficients explain causality (not black box) |
 | **Problem-Solving** | Risk scoring enables operational decisions |
 | **Documentation** | Professional README, case study, code comments |
-| **Federal Context** | IRS use case, compliance-focused approach |
+| **Federal Context** | Non-private use case, compliance-focused approach |
 
-### Hiring Manager Perspective
+### Skills Demonstrated
 
-When a hiring manager reviews this project, they see:
+This project demonstrates:
 
-✅ **Not just a Kaggle dataset** — Built the entire analytics pipeline from scratch  
-✅ **Understands federal systems** — Chose IRS casework as domain  
-✅ **Explainable ML** — Uses interpretable model (not black box)  
-✅ **Operational thinking** — Risk scoring for real decision-making  
-✅ **Production quality** — Utilities, testing, documentation  
-✅ **Complete ownership** — Data → modeling → visualization → storytelling  
+✅ End-to-End Analytics Workflow
+Designed a complete analytics pipeline including synthetic data generation, exploratory analysis, predictive modeling, risk scoring, and reporting.
+✅ Applied Machine Learning
+Implemented an interpretable logistic regression model to predict case delay risk using operational factors.
+✅ Explainable Analytics
+Analyzed feature relationships and model outputs to support transparent decision-making.
+✅ Operational Problem Solving
+Translated analytical results into a risk prioritization framework for simulated case management workflows.
+✅ Data Documentation & Reproducibility
+Created documented Python workflows, reusable utilities, and reproducible analysis steps.  
 
 ---
 
