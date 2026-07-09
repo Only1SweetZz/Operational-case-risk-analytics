@@ -1,4 +1,4 @@
-# Case Study: Federal-Grade IRS Case Risk Analytics Portfolio Project
+# Case Study: Simulated Federal Case Risk Analytics System
 
 **A Complete End-to-End Data Science Project for GS-9/11 Government Analytics Roles**
 
