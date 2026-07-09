@@ -1,4 +1,4 @@
-# IRS Case Risk Analytics — Power BI Dashboard Specification
+# Operational Case Risk Analytics — Power BI Dashboard Specification
 
 **Complete design specification for federal-grade analytics dashboard.**
 
