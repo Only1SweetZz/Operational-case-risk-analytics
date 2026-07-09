@@ -46,9 +46,9 @@ The project demonstrates:
 
 ### Why NOT Random?
 
-Many portfolio projects generate random data. **This is not random.**
+Many synthetic portfolio datasets rely on randomly generated outcomes. This project instead uses rule-based assumptions to simulate operational patterns that influence case delays.
 
-The delay probability is calculated using real operational logic:
+The delay probability is calculated using simulated operational assumptions based on common case management factors:
 
 ```python
 risk_score = (
@@ -60,9 +60,8 @@ risk_score = (
 
 delay_probability = min(max(risk_score, 0), 1)
 case_delay = random(0,1) ≤ delay_probability
-```
 
-**Result:** The dataset reflects realistic operational patterns that a ML model can learn.
+**Result:** The dataset reflects simulated operational patterns designed to allow evaluation of predictive modeling techniques.
 
 ---
 
