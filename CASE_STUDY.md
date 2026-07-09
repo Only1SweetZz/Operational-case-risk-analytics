@@ -11,7 +11,7 @@ This case study documents the development of a federal-grade case risk analytics
 - **Data Engineering:** Generated 1,000 realistic case records with risk-based outcomes
 - **Machine Learning:** Built a Logistic Regression model with 82% ROC-AUC for delay prediction
 - **Risk Modeling:** Created operational risk scoring system (Low/Medium/High)
-- **Scalability:** Production-ready Python utilities for model evaluation and deployment
+- **Scalability:** Reusable Python analytics utilities for model evaluation and deployment
 
 **Key Result:** A reproducible analytics pipeline that enables operational decision-making and SLA management for federal agencies.
 
@@ -87,7 +87,7 @@ case_delay = random(0,1) ≤ delay_probability
 
 ✅ **Computational Efficiency** — Fast training, suitable for operational deployment.
 
-✅ **Proven Track Record** — Industry standard for government analytics (GAO reports, OPM studies).
+✅ **Proven Track Record** — Selected for its interpretability and suitability for decision-support environments where model transparency is important.
 
 ### Model Architecture
 
@@ -462,6 +462,14 @@ This project is **directly relevant** to:
 
 ---
 
+###This project demonstrates experience with:
+
+✅ **data preparation
+✅ **supervised machine learning
+✅ **model evaluation
+✅ **operational reporting
+✅ **communicating analytical findings
+
 ## 📞 Contact & Questions
 
 **Portfolio Project:** [github.com/Only1SweetZz/irs-case-risk-analytics](https://github.com/Only1SweetZz/irs-case-risk-analytics)
@@ -472,13 +480,3 @@ This project is **directly relevant** to:
 
 ---
 
-## 🏆 Key Takeaway
-
-This project demonstrates that you can:
-1. ✅ Understand complex federal operations
-2. ✅ Build production-quality ML models
-3. ✅ Make models explainable and operational
-4. ✅ Communicate technical work to non-technical leaders
-5. ✅ Own an entire analytics project end-to-end
-
-**This is hireable.** Submit it with your federal job applications. 🚀
