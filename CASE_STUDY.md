@@ -130,28 +130,20 @@ Planned evaluation metrics include:
 
 Results and visualizations will be added after model training is complete.
 
-### Test Set Results (200 Cases)
+## 📈 Model Evaluation
 
-```
-Classification Metrics:
-├─ Precision (Delayed):  0.752   (75.2% of predicted delays are actual delays)
-├─ Recall (Delayed):     0.681   (68.1% of actual delays are caught)
-├─ F1-Score:             0.715   (balanced performance)
-└─ ROC-AUC:              0.821   (strong discrimination between delayed/on-time)
+Model evaluation will be completed after training using a held-out test dataset.
 
-Cross-Validation (5-Fold):
-├─ Mean AUC: 0.8192
-└─ Std Dev:  ±0.0347   (consistent across folds)
+Planned evaluation metrics include:
 
-Confusion Matrix:
-┌─────────────────┬────────────────┐
-│ True Negatives  │ False Positives│
-│      130        │       42       │
-├─────────────────┼────────────────┤
-│ False Negatives │ True Positives │
-│       22        │       6        │
-└─────────────────┴────────────────┘
-```
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- ROC-AUC
+- Confusion Matrix
+
+Performance results will be documented after model training is complete.
 
 ### Interpretation for Federal Use
 
