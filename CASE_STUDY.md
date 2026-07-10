@@ -44,24 +44,27 @@ The project demonstrates:
 | documentation_complete | Binary | 0/1 | Paperwork status |
 | **case_delay** | Binary | 0/1 | **[outcome variable]** Delayed or on-time |
 
-### Why NOT Random?
+### Why Synthetic Data Design Matters
 
-Many synthetic portfolio datasets rely on randomly generated outcomes. This project instead uses rule-based assumptions to simulate operational patterns that influence case delays.
+Many portfolio projects use completely random datasets, which often produce unrealistic relationships between variables and outcomes. For this project, the synthetic dataset was designed using rule-based assumptions that simulate common factors associated with case management workflows.
 
-The delay probability is calculated using simulated operational assumptions based on common case management factors:
+The objective was to create data with meaningful relationships between operational variables and case outcomes so that machine learning models could identify patterns and generate interpretable predictions.
+
+The simulated delay probability is calculated using weighted operational factors:
 
 ```python
 risk_score = (
-    (complexity / 5.0 * 0.25) +           # Complexity: 25% weight
-    (case_age / 180.0 * 0.25) +           # Age: 25% weight
-    (prior_contacts / 10.0 * 0.10) +      # Prior contacts: 10% weight
-    ((1 - docs_complete) * 0.30)          # Missing docs: 30% weight (STRONGEST)
+    (complexity / 5.0 * 0.25) +
+    (case_age / 180.0 * 0.25) +
+    (prior_contacts / 10.0 * 0.10) +
+    ((1 - docs_complete) * 0.30)
 )
 
 delay_probability = min(max(risk_score, 0), 1)
-case_delay = random(0,1) ≤ delay_probability
+case_delay = random(0,1) <= delay_probability
+```
 
-**Result:** The dataset reflects simulated operational patterns designed to allow evaluation of predictive modeling techniques.
+The weighting reflects project assumptions rather than validated agency data. These assumptions were intentionally designed to create realistic patterns for demonstrating predictive analytics techniques in a simulated case management environment.
 
 ---
 
@@ -69,15 +72,14 @@ case_delay = random(0,1) ≤ delay_probability
 
 ### Algorithm Choice: Logistic Regression
 
-**Why Logistic Regression?** (Not a black-box model)
+Logistic Regression was selected because it provides a transparent and interpretable baseline model for binary classification problems.
 
-✅ **Interpretable Coefficients** — Federal agencies require explainability. Each coefficient shows impact on delay probability.
+Key advantages include:
 
-✅ **Probabilistic Output** — Generates risk scores (0-1) suitable for decision thresholds.
-
-✅ **Computational Efficiency** — Fast training, suitable for operational deployment.
-
-✅ **Proven Track Record** — Selected for its interpretability and suitability for decision-support environments where model transparency is important.
+- **Interpretable coefficients** that help explain how individual variables influence predicted delay risk.
+- **Probabilistic predictions** that support risk scoring and prioritization.
+- **Efficient model training** with relatively low computational requirements.
+- **Widely used baseline algorithm** for evaluating structured tabular datasets.
 
 ### Model Architecture
 
@@ -95,20 +97,38 @@ Output: P(delay) for each case
 
 **No complex feature engineering needed.** Raw operational metrics are predictive:
 
-| Feature | Coefficient | Interpretation |
-|---------|-------------|-----------------|
-| documentation_complete | -0.75 | Complete docs **reduce** delay risk 75% |
-| case_age_days | +0.42 | Each day older **increases** delay risk |
-| workload_complexity | +0.38 | Higher complexity **increases** delay risk |
-| prior_contact_count | +0.28 | More prior contacts **increase** delay risk |
-| agent_assigned (A1-A20) | -0.15 to +0.12 | Agent productivity varies |
-| case_type (refund vs audit) | -0.08 to +0.05 | Minor impact (complex cases handled similarly) |
+### Feature Engineering
 
-**Key Insight:** Documentation status is the **strongest predictor** — ensuring complete paperwork is the #1 lever for reducing delays.
+The initial model uses operational variables directly without extensive feature engineering.
+
+| Feature | Expected Relationship |
+|---------|------------------------|
+| documentation_complete | Complete documentation is expected to reduce delay risk |
+| case_age_days | Older cases are expected to have higher delay risk |
+| workload_complexity | Higher complexity is expected to increase delay risk |
+| prior_contact_count | More prior contacts may indicate increased delay risk |
+| agent_assigned | Included to evaluate variation across simulated assignments |
+| case_type | Included to evaluate differences across simulated case categories |
+
+Actual feature importance and model coefficients will be evaluated after model training.
 
 ---
 
-## 📈 Model Performance
+## 📈 Model Evaluation
+
+Model evaluation will be completed after training using a held-out test dataset.
+
+Planned evaluation metrics include:
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- ROC-AUC
+- Confusion Matrix
+- Feature Importance
+
+Results and visualizations will be added after model training is complete.
 
 ### Test Set Results (200 Cases)
 
@@ -361,28 +381,17 @@ python notebooks/02_predictive_modeling.py
 
 ---
 
-## 📈 Business Impact
+## Potential Applications
 
-### If Applied to Real IRS Operations (100,000 cases/year)
+Although this project uses synthetic data, the workflow demonstrates how predictive analytics can support operational decision-making in high-volume case management environments.
 
-```
-Current State:
-├─ Delay Rate: 42.3% (42,300 delayed cases)
-├─ Average Resolution: 85 days
-└─ Public Satisfaction: 58%
+Potential applications include:
 
-With Risk Stratification:
-├─ High Risk cases (25,400) get 50% of resources
-├─ Projected delay reduction: 12-18%
-├─ Estimated on-time cases: +5,000-7,600/year
-└─ Public satisfaction improvement: → 68-72%
-
-ROI:
-├─ Implementation cost: ~$50K (dashboard, training)
-├─ Annual benefit: ~$200-300K (reduced rework, appeals)
-└─ Payback period: 2-4 months
-```
-
+- Risk-based workload prioritization
+- Operational dashboard reporting
+- Resource allocation
+- SLA monitoring
+- Case backlog management
 ---
 
 ## 🎓 Learning Outcomes
@@ -397,13 +406,19 @@ ROI:
 ✅ **Visualization** — Designing dashboards for decision-makers  
 ✅ **Documentation** — Writing for both technical and non-technical audiences  
 
-### Career Value
+### Skills Demonstrated
 
-This project is **directly relevant** to:
-- GS-9 Intelligence Analyst (IRS, FBI, TSA)
-- GS-11 Operations Specialist (any federal agency)
-- Data Scientist roles in government
-- Federal consulting (Deloitte, Booz Allen, SAIC)
+This project demonstrates practical experience with:
+
+- Python data analysis
+- Synthetic data generation
+- Predictive modeling
+- Logistic regression
+- Risk scoring
+- Model evaluation
+- Data visualization
+- Technical documentation
+- End-to-end analytics workflows
 
 ---
 
