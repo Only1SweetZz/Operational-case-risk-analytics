@@ -234,7 +234,7 @@ def main():
         "Actual_Delay": y_test.values[:10],
         "Predicted_Delay": y_test_pred[:10],
         "Risk_Score": np.round(y_test_pred_proba[:10], 3),
-        "Risk_Tier": risk_tiers.values[:10],
+        "Risk_Tier": list(risk_tiers[:10]),
     })
     print(example_df.to_string(index=False))
     print("\n" + "=" * 70 + "\n")
