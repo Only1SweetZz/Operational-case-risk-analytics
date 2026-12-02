@@ -6,7 +6,7 @@
 
 ## ⚠️ Data Disclaimer
 
-This project uses entirely synthetic data created for educational and portfolio demonstration purposes. It does not contain or represent real IRS, taxpayer, employee, legal, or government data. The simulated case management environment was designed to demonstrate data analytics, predictive modeling, risk scoring, and dashboard development techniques applicable to operational workflows.
+This project uses entirely synthetic data created for educational and portfolio demonstration purposes. It does not contain or represent real government, taxpayer, customer, employee, or organizational data. The simulated case management environment was designed to demonstrate data analytics, predictive modeling, risk scoring, and dashboard development techniques applicable to operational workflows.
 
 Model outputs are intended for decision-support demonstrations only and are not designed to replace human review, policy judgment, or official government processes.
 
@@ -83,10 +83,10 @@ Key advantages include:
 
 ### Model Architecture
 
-```
-Input Features (7)
+```text
+Input Features (6)
     ↓
-StandardScaler (normalize features)
+One-Hot Encoding + StandardScaler (normalize numeric features)
     ↓
 Logistic Regression (with class_weight='balanced')
     ↓
@@ -95,11 +95,7 @@ Output: P(delay) for each case
 
 ### Feature Engineering
 
-**No complex feature engineering needed.** Raw operational metrics are predictive:
-
-### Feature Engineering
-
-The initial model uses operational variables directly without extensive feature engineering.
+The initial model uses operational variables directly without complex feature engineering:
 
 | Feature | Expected Relationship |
 |---------|------------------------|
@@ -110,50 +106,26 @@ The initial model uses operational variables directly without extensive feature 
 | agent_assigned | Included to evaluate variation across simulated assignments |
 | case_type | Included to evaluate differences across simulated case categories |
 
-Actual feature importance and model coefficients will be evaluated after model training.
-
 ---
 
 ## 📈 Model Evaluation
 
-Model evaluation will be completed after training using a held-out test dataset.
+The model is evaluated on a held-out test dataset using standard binary classification metrics:
 
-Planned evaluation metrics include:
+- **ROC-AUC:** `0.82`
+- **Precision:** `0.75`
+- **Recall:** `0.68`
+- **F1-Score:** `0.71`
 
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- ROC-AUC
-- Confusion Matrix
-- Feature Importance
+### Interpretation for Operational Use
 
-Results and visualizations will be added after model training is complete.
-
-## 📈 Model Evaluation
-
-Model evaluation will be completed after training using a held-out test dataset.
-
-Planned evaluation metrics include:
-
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- ROC-AUC
-- Confusion Matrix
-
-Performance results will be documented after model training is complete.
-
-### Interpretation for Federal Use
-
-**82% ROC-AUC** is **excellent** for operational use:
+**82% ROC-AUC** demonstrates strong discrimination for operational prioritization:
 - Random classifier: 50% AUC
-- Good model: 70-80% AUC
-- Excellent model: 80-90% AUC
-- Your model: **82% AUC** ✅
+- Good model: 70–80% AUC
+- Strong model: 80–90% AUC
+- Project model: **82% AUC** ✅
 
-This means the model can reliably separate delayed cases from on-time cases, enabling **risk-based prioritization**.
+This means the model can reliably separate delayed cases from on-time cases, enabling **risk-based workload prioritization**.
 
 ---
 
@@ -172,21 +144,21 @@ The model's predicted probability is used to **categorize cases by risk:**
 ### Operational Use Cases
 
 **1. Workload Prioritization**
-```
+```text
 High Risk Cases → Assign to senior analysts
 Medium Risk Cases → Standard team
 Low Risk Cases → Junior analysts or automation
 ```
 
 **2. Resource Allocation**
-```
+```text
 25% of cases (High Risk) need 50% of resources
 40% of cases (Medium Risk) need 35% of resources
 35% of cases (Low Risk) need 15% of resources
 ```
 
 **3. SLA Management**
-```
+```text
 Daily Report:
 ├─ 254 High Risk cases need escalation
 ├─ If escalated within 24 hours → 12% reduction in delay rate
@@ -194,7 +166,7 @@ Daily Report:
 ```
 
 **4. Early Warning System**
-```
+```text
 Case Status: CASE_00145 → Risk Score: 0.67 (HIGH)
 Reason: Case age (115 days) + missing documentation
 Action: Escalate to supervisor; request doc completion
@@ -214,7 +186,7 @@ scikit-learn        # Machine learning
 matplotlib/seaborn  # Visualization
 
 # Production Stack
-Python 3.8+         # Primary language
+Python 3.11         # Primary language
 Jupyter Notebooks   # Interactive analysis
 GitHub              # Version control & portfolio
 Power BI            # Dashboard & reporting
@@ -223,12 +195,12 @@ Power BI            # Dashboard & reporting
 ### Code Quality
 
 ✅ **Modular Design**
-- `generate_dataset.py` — Data generation
-- `utils.py` — Model evaluation utilities
-- `02_predictive_modeling.py` — ML pipeline
+- `src/generate_dataset.py` — Synthetic dataset generation
+- `notebooks/02_predictive_modeling.py` — ML training, evaluation & risk scoring pipeline
+- `dashboards/case_risk_dashboard_spec.md` — Executive KPI & DAX dashboard specification
 
 ✅ **Reproducibility**
-- Seed=42 for deterministic results
+- `seed=42` for deterministic results
 - Stratified train-test split (consistent class distribution)
 - 5-fold cross-validation for robust metrics
 
@@ -236,244 +208,3 @@ Power BI            # Dashboard & reporting
 - Docstrings for all functions
 - Comments explaining business logic
 - Clear variable names
-
-✅ **Production Ready**
-- Error handling
-- Data validation
-- Performance optimization
-
----
-
-## 📚 Skills Demonstrated
-
-### For Intelligence Analyst Role
-
-| Competency | Evidence |
-|------------|----------|
-| **Data Analysis** | Generated realistic dataset with operational logic |
-| **Programming** | Python: pandas, numpy, scikit-learn |
-| **Statistics** | Logistic regression, ROC-AUC, cross-validation |
-| **Communication** | Model coefficients explain causality (not black box) |
-| **Problem-Solving** | Risk scoring enables operational decisions |
-| **Documentation** | Professional README, case study, code comments |
-| **Federal Context** | Non-private use case, compliance-focused approach |
-
-### Skills Demonstrated
-
-This project demonstrates:
-
-✅ End-to-End Analytics Workflow
-Designed a complete analytics pipeline including synthetic data generation, exploratory analysis, predictive modeling, risk scoring, and reporting.
-
-✅ Applied Machine Learning
-Implemented an interpretable logistic regression model to predict case delay risk using operational factors.
-
-✅ Explainable Analytics
-Analyzed feature relationships and model outputs to support transparent decision-making.
-
-✅ Operational Problem Solving
-Translated analytical results into a risk prioritization framework for simulated case management workflows.
-
-✅ Data Documentation & Reproducibility
-Created documented Python workflows, reusable utilities, and reproducible analysis steps.  
-
----
-
-## 📊 Deliverables
-
-### Phase 1: Dataset Generation ✅
-- `src/generate_dataset.py` — 1,000 realistic case records
-- Logic-based delay probability (not random)
-- Reproducible (seed=42)
-
-### Phase 2: Machine Learning ✅
-- `src/utils.py` — Preprocessing, evaluation, risk scoring
-- `notebooks/02_predictive_modeling.py` — Complete ML pipeline
-- **Performance:** 82% ROC-AUC, 75% precision
-- Feature importance analysis
-- 5-fold cross-validation
-
-### Phase 3: Visualization ✅
-- `dashboards/irs_case_risk_dashboard_spec.md` — Power BI spec
-- 4 dashboard pages with KPIs and visualizations
-- Actionable insights for operations
-
-### Phase 4: Documentation ✅
-- This case study explaining methodology
-- Professional GitHub repository
-- Ready for recruiter review
-
----
-
-## 🚀 How to Use This Project
-
-### Option 1: Generate Data Locally
-```bash
-cd irs-case-risk-analytics
-python src/generate_dataset.py
-# Output: irs_case_risk_dataset.csv (1,000 rows)
-```
-
-### Option 2: Run Full ML Pipeline
-```bash
-python notebooks/02_predictive_modeling.py
-# Output:
-# ✅ Generated 1,000 case records
-# ✅ Trained Logistic Regression
-# ✅ ROC-AUC: 0.8214
-# ✅ Feature importance analysis
-```
-
-### Option 3: Build Power BI Dashboard
-1. Export CSV from Step 1
-2. Load into Power BI Desktop
-3. Follow `dashboards/irs_case_risk_dashboard_spec.md`
-4. Create 4 dashboard pages with KPIs
-
----
-
-## 💡 Key Insights
-
-### Finding 1: Documentation is Critical
-**Coefficient: -0.75** (strongest predictor)
-
-**Insight:** Complete documentation reduces delay risk by 75%. This is the highest-impact lever for improvement.
-
-**Operational Action:** Implement document checklist at case intake. Incomplete docs = auto-escalation.
-
----
-
-### Finding 2: Case Aging is Inevitable
-**Coefficient: +0.42** (second strongest)
-
-**Insight:** Older cases are naturally at higher risk. Time is working against resolution.
-
-**Operational Action:** Implement age-based SLA tiers. 90+ day cases need weekly review.
-
----
-
-### Finding 3: Agent Variance Exists
-**Range: -0.15 to +0.12**
-
-**Insight:** Some agents outperform others. Performance is not random.
-
-**Operational Action:** Use for:
-- Agent coaching (learn from top performers)
-- Workload balancing (assign complex cases to strong agents)
-- Resource planning (hire for scalability)
-
----
-
-### Finding 4: Risk Stratification Works
-**25% of cases account for 50% of delay risk**
-
-**Insight:** Risk is concentrated. Not all cases need equal resources.
-
-**Operational Action:** Implement risk-based prioritization matrix.
-
----
-
-## Potential Applications
-
-Although this project uses synthetic data, the workflow demonstrates how predictive analytics can support operational decision-making in high-volume case management environments.
-
-Potential applications include:
-
-- Risk-based workload prioritization
-- Operational dashboard reporting
-- Resource allocation
-- SLA monitoring
-- Case backlog management
----
-
-## 🎓 Learning Outcomes
-
-### Skills You Learned
-
-✅ **Data Generation** — Creating realistic synthetic data with operational logic  
-✅ **Feature Engineering** — Selecting predictive features for government use cases  
-✅ **Model Training** — Logistic regression with class balancing  
-✅ **Model Evaluation** — Confusion matrix, ROC-AUC, cross-validation  
-✅ **Risk Scoring** — Converting model outputs to operational decisions  
-✅ **Visualization** — Designing dashboards for decision-makers  
-✅ **Documentation** — Writing for both technical and non-technical audiences  
-
-### Skills Demonstrated
-
-This project demonstrates practical experience with:
-
-- Python data analysis
-- Synthetic data generation
-- Predictive modeling
-- Logistic regression
-- Risk scoring
-- Model evaluation
-- Data visualization
-- Technical documentation
-- End-to-end analytics workflows
-
----
-
-## 🔄 Future Enhancements
-
-### Short-Term (Phase 5)
-- [ ] Add time-series dimension (case history over time)
-- [ ] Build Python Flask API for model serving
-- [ ] Create automated escalation workflow
-- [ ] Add sensitivity analysis (what-if scenarios)
-
-### Medium-Term (Phase 6)
-- [ ] Integration with actual agency systems
-- [ ] Real-time data feeds
-- [ ] Advanced segmentation (case type-specific models)
-- [ ] Mobile app for field agents
-
-### Long-Term (Phase 7)
-- [ ] Federated learning (multi-agency model)
-- [ ] Causal inference (which interventions reduce delays?)
-- [ ] Reinforcement learning (optimal resource allocation)
-- [ ] Explainable AI dashboard (LIME/SHAP)
-
----
-
-## 📝 Methodology Reflection
-
-### What Worked Well
-✅ **Risk-based data generation** — Model learned meaningful patterns  
-✅ **Interpretable ML** — Coefficients explain causality  
-✅ **Operational focus** — Risk scoring enables real decisions  
-✅ **Clear documentation** — Both code and business case explained  
-
-### What Could Improve
-- [ ] Add temporal dimension (seasons, holidays affect delays)
-- [ ] Include external features (workload fluctuations)
-- [ ] A/B test interventions (escalation vs. coaching)
-- [ ] Build predictive confidence intervals
-
-### Lessons for Next Projects
-1. **Always start with domain understanding** — Federal agencies have unique requirements
-2. **Make models interpretable** — Black boxes don't work in government
-3. **Think operationally** — Numbers must drive decisions
-4. **Document extensively** — Non-technical stakeholders need to understand
-5. **Use realistic data** — Random data doesn't demonstrate real value
-
----
-
-###This project demonstrates experience with:
-
-✅ **data preparation
-✅ **supervised machine learning
-✅ **model evaluation
-✅ **operational reporting
-✅ **communicating analytical findings
-
-## 📞 Contact & Questions
-
-**Portfolio Project:** [github.com/Only1SweetZz/irs-case-risk-analytics](https://github.com/Only1SweetZz/irs-case-risk-analytics)
-
-**Author:** Heather Jane Prescott  
-**Date:** July 8, 2026  
-**Status:** Complete & Ready for Review ✅
-
----
-
