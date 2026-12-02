@@ -1,9 +1,9 @@
-![Python](https://shields.io)
-![Scikit-Learn](https://shields.io)
-![PowerBI](https://shields.io)
-![License](https://shields.io)
+![Python](https://shields.io/badge/Python-3.11-blue)
+![Scikit-Learn](https://shields.io/badge/Scikit--Learn-ML-orange)
+![PowerBI](https://shields.io/badge/PowerBI-Dashboard-yellow)
+![License](https://shields.io/badge/License-MIT-green)
 
-# Case Risk & Backlog Analytics
+# Operational Case Risk & Backlog Analytics
 
 An end-to-end analytics project demonstrating synthetic data generation, predictive modeling, risk scoring, and operational reporting for a case management environment. The project illustrates how predictive analytics can help organizations identify high-risk cases, prioritize workloads, and support data-driven operational decision-making.
 
@@ -51,7 +51,7 @@ The project demonstrates practical data analytics skills including:
 
 ### Dashboard Preview
 
-* **Dashboard Specification:** See [`dashboards/irs_case_risk_dashboard_spec.md`](dashboards/irs_case_risk_dashboard_spec.md) for the KPI layout, DAX measures, and visual wireframes.
+* **Dashboard Specification:** See [`dashboards/case_risk_dashboard_spec.md`](dashboards/case_risk_dashboard_spec.md) for the KPI layout, DAX measures, and visual wireframes.
 
 > Screenshots of the Power BI dashboard, ROC curve, confusion matrix, and feature importance visualizations will be added as development progresses.
 
@@ -244,7 +244,7 @@ python notebooks/02_predictive_modeling.py
 ```text
 Operational-case-risk-analytics/
 ├── dashboards/
-│   └── irs_case_risk_dashboard_spec.md   # Power BI KPI, DAX & layout specification
+│   └── case_risk_dashboard_spec.md   # Power BI KPI, DAX & layout specification
 ├── notebooks/
 │   └── 02_predictive_modeling.py         # Logistic Regression training, evaluation & risk scoring
 ├── src/
@@ -261,6 +261,11 @@ Operational-case-risk-analytics/
 * **Languages & Libraries:** Python 3.11, Pandas, NumPy, Scikit-Learn, Matplotlib, Seaborn
 * **BI & Reporting:** Power BI (DAX, KPI Wireframing)
 * **Version Control:** Git, GitHub
+
+---
+
+## Skills Demonstrated
+* Predictive Modeling (Logistic Regression), Feature Engineering, Risk Scoring & Thresholding, Synthetic Data Simulation, Executive KPI & DAX Design
 
 ---
 
