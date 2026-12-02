@@ -170,14 +170,15 @@ Advantages include:
 
 ## Model Evaluation
 
-The model is evaluated using standard binary classification metrics:
+The model is evaluated on a 20% held-out test split (`n = 200`, stratified) alongside 5-fold cross-validation (`Mean CV ROC-AUC: 0.69`):
 
-* **Precision:** `0.75`
-* **Recall:** `0.68`
-* **F1 Score:** `0.71`
-* **ROC-AUC:** `0.82`
+* **Accuracy:** `0.65` (`65.0%`)
+* **Precision:** `0.54` (`54.0%`)
+* **Recall:** `0.61` (`61.0%`)
+* **F1 Score:** `0.57` (`57.3%`)
+* **ROC-AUC:** `0.69` (`69.2%` test / `74.0%` train)
 
-These metrics indicate strong separation between delayed and on-time cases while maintaining an interpretable modeling approach.
+These metrics reflect realistic, probabilistic operational casework behavior while prioritizing recall (`61.0%`) to catch high-risk delayed cases early.
 
 ---
 
