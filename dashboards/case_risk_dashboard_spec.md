@@ -6,19 +6,19 @@
 
 ## 📊 Dashboard Overview
 
-This Power BI dashboard provides real-time operational visibility into IRS casework analytics, enabling managers to:
+This Power BI dashboard provides real-time operational visibility into operational casework analytics, enabling managers to:
 - Monitor case aging and backlog trends
 - Track risk stratification and delay predictions
 - Evaluate agent productivity and performance
 - Manage SLAs and escalation thresholds
 
-**Target Users:** IRS Operations Managers, Case Analysts, Performance Reviewers
+**Target Users:** Operations Managers, Case Analysts, Performance Reviewers
 
 ---
 
 ## 📋 Data Sources
 
-**Primary Table:** `irs_case_risk_dataset.csv` (1,000 case records)
+**Primary Table:** `case_risk_dataset.csv` (1,000 case records)
 
 | Field | Data Type | Role | Aggregation |
 |-------|-----------|------|-------------|
@@ -275,7 +275,7 @@ Based on 1,000 cases:
 1. **Export Dataset**
    ```bash
    python src/generate_dataset.py
-   # Creates: irs_case_risk_dataset.csv
+   # Creates: case_risk_dataset.csv
    ```
 
 2. **Load into Power BI**
@@ -299,7 +299,7 @@ Based on 1,000 cases:
    - Enable tooltips
 
 6. **Publish**
-   - Save as `irs_case_risk_dashboard.pbix`
+   - Save as `case_risk_dashboard.pbix`
    - Publish to Power BI Service
    - Set up auto-refresh (daily)
 
