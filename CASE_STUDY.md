@@ -110,22 +110,19 @@ The initial model uses operational variables directly without complex feature en
 
 ## 📈 Model Evaluation
 
-The model is evaluated on a held-out test dataset using standard binary classification metrics:
+The model is evaluated on a 20% held-out test dataset (`n = 200`) and 5-fold cross-validation (`Mean CV ROC-AUC: 0.69`):
 
-- **ROC-AUC:** `0.82`
-- **Precision:** `0.75`
-- **Recall:** `0.68`
-- **F1-Score:** `0.71`
+- **ROC-AUC:** `0.69` (`0.6918` test / `0.7402` train)
+- **Accuracy:** `0.65` (`65.0%`)
+- **Recall:** `0.61` (`61.0%`)
+- **F1-Score:** `0.57` (`57.3%`)
+- **Precision:** `0.54` (`54.0%`)
 
 ### Interpretation for Operational Use
 
-**82% ROC-AUC** demonstrates strong discrimination for operational prioritization:
-- Random classifier: 50% AUC
-- Good model: 70–80% AUC
-- Strong model: 80–90% AUC
-- Project model: **82% AUC** ✅
-
-This means the model can reliably separate delayed cases from on-time cases, enabling **risk-based workload prioritization**.
+**69.2% Test ROC-AUC** (with **61.0% Recall**) provides meaningful separation above random guessing (`50%`) on noisy operational casework data:
+- Using `class_weight='balanced'` intentionally prioritizes **Recall (`61.0%`)** so supervisors catch delayed cases early rather than letting bottlenecks slip through undetected.
+- Top standardized predictors align directly with operational domain logic: **Documentation Completeness (`-0.61`)**, **Case Age (`+0.50`)**, and **Workload Complexity (`+0.50`)**.✅
 
 ---
 
@@ -133,13 +130,13 @@ This means the model can reliably separate delayed cases from on-time cases, ena
 
 ### Stratification Strategy
 
-The model's predicted probability is used to **categorize cases by risk:**
+The model's predicted probability is used to **categorize test-set cases (`n = 200`) by operational risk:**
 
-| Risk Category | Score Range | Count | % | Action |
-|---------------|-------------|-------|---|--------|
-| 🟢 Low Risk | 0.0 - 0.3 | 344 | 34.4% | Standard processing |
-| 🟡 Medium Risk | 0.3 - 0.6 | 402 | 40.2% | Enhanced monitoring |
-| 🔴 High Risk | 0.6 - 1.0 | 254 | 25.4% | Escalation required |
+| Risk Category | Score Range | Test Count | Test % | Action |
+|---------------|-------------|------------|--------|--------|
+| 🟢 Low Risk | 0.0 - 0.3 | 46 | 23.0% | Standard processing |
+| 🟡 Medium Risk | 0.3 - 0.6 | 100 | 50.0% | Enhanced monitoring |
+| 🔴 High Risk | 0.6 - 1.0 | 54 | 27.0% | Escalation required |
 
 ### Operational Use Cases
 
@@ -152,15 +149,15 @@ Low Risk Cases → Junior analysts or automation
 
 **2. Resource Allocation**
 ```text
-25% of cases (High Risk) need 50% of resources
-40% of cases (Medium Risk) need 35% of resources
-35% of cases (Low Risk) need 15% of resources
+27% of cases (High Risk) need 50% of resources
+50% of cases (Medium Risk) need 35% of resources
+23% of cases (Low Risk) need 15% of resources
 ```
 
 **3. SLA Management**
 ```text
 Daily Report:
-├─ 254 High Risk cases need escalation
+├─ 54 High Risk cases need escalation
 ├─ If escalated within 24 hours → 12% reduction in delay rate
 └─ Estimated resource need: 3 FTE hours/day
 ```
